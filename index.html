@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Ranchito - Productos del Campo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="logo.png" alt="Tu Ranchito Logo" class="logo">
+                </a>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="product.html?category=maiz">Derivados del Maíz</a></li>
+                    <li><a href="product.html?category=destilados">Bebidas Destiladas</a></li>
+                    <li><a href="product.html?category=fermentadas">Bebidas Fermentadas</a></li>
+                    <li><a href="product.html?category=agave">Derivados del Agave</a></li>
+                    <li><a href="product.html?category=salsas">Salsas</a></li>
+                    <li><a href="product.html?category=chiles">Chiles</a></li>
+                    <li><a href="product.html?category=conservas">Conservas</a></li>
+                    <li><a href="product.html?category=cafe">Café</a></li>
+                    <li><a href="product.html?category=dulces">Dulces</a></li>
+                    <li><a href="product.html?category=proteina">Proteína Procesada</a></li>
+                    <li><a href="product.html?category=frutas">Frutas de Temporada</a></li>
+                    <li><a href="product.html?category=verduras">Verduras Frescas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Tu Ranchito</h1>
+            <p>Productos Mexicanos Directamente del Campo</p>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>Nuestra Esencia</h2>
+            <div class="values-grid">
+                <div class="value-item">
+                    <h3>Misión</h3>
+                    <p>Llevar la frescura y calidad del campo mexicano a cada hogar, apoyando a los agricultores locales
+                        y promoviendo el consumo de productos nacionales.</p>
+                </div>
+                <div class="value-item">
+                    <h3>Visión</h3>
+                    <p>Ser la empresa líder en la distribución de productos agrícolas mexicanos, reconocida por nuestra
+                        ética, compromiso con la tierra y excelencia en el servicio.</p>
+                </div>
+                <div class="value-item">
+                    <h3>Valores</h3>
+                    <p>Honestidad, Respeto por la Naturaleza, Compromiso Social, Calidad y Transparencia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="partners" class="partners">
+        <div class="container">
+            <h2>Nuestros Ranchos Asociados</h2>
+            <p>Trabajamos con orgullo junto a los mejores productores de México:</p>
+            <div class="ranch-list">
+                <div class="ranch-item">
+                    <h3>Rancho San Miguel</h3>
+                    <p>Ubicado en Jalisco, especialista en maíz y frijol.</p>
+                </div>
+                <div class="ranch-item">
+                    <h3>Hacken de la Sierra</h3>
+                    <p>Desde las montañas de Chihuahua, productores de manzana selecta.</p>
+                </div>
+                <div class="ranch-item">
+                    <h3>Agropecuaria El Sol</h3>
+                    <p>En el corazón de Veracruz, cultivando los cítricos más dulces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <footer id="contact">
+        <div class="container">
+            <h2>Servicio al Cliente</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <p><strong>Teléfono:</strong> +52 55 1234 5678</p>
+                    <p>Horario: Lun-Vie 9:00 AM - 6:00 PM</p>
+                </div>
+                <div class="contact-item">
+                    <p><strong>WhatsApp:</strong> +52 33 9876 5432</p>
+                    <p>Horario: Lun-Sab 8:00 AM - 8:00 PM</p>
+                </div>
+                <div class="contact-item">
+                    <p><strong>Correo:</strong> contacto@turanchito.mx</p>
+                    <p>Horario: 24/7</p>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2026 Tu Ranchito. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <div id="cart-icon" class="cart-icon" onclick="toggleCart()">
+        <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Cart">
+        <span id="cart-count">0</span>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modal-img" src="" alt="Product Image">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modal-title"></h2>
+                    <p id="modal-region" class="region-tag"></p>
+                    <p id="modal-desc"></p>
+                    <p id="modal-price" class="price"></p>
+
+                    <div class="quantity-selector">
+                        <label for="quantity">Cantidad:</label>
+                        <input type="number" id="quantity" name="quantity" min="1" value="1">
+                        <span id="modal-unit"></span>
+                    </div>
+
+                    <button class="add-to-cart-btn" onclick="addToCartFromModal()">Agregar a la Canasta</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Tu Canasta</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Cart items will be injected here -->
+            <p class="empty-cart">Tu canasta está vacía.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="finalizePurchase()">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
