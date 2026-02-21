@@ -228,11 +228,19 @@ function renderProducts() {
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
-    renderProducts();
+    if (window.location.pathname.includes('product.html')) {
+        renderProducts();
+    }
+    // Always update cart UI on page load to reflect saved state
+    updateCartUI();
 });
 
-// Cart State
-let cart = [];
+// Cart State: Initialize from localStorage or empty array
+let cart = JSON.parse(localStorage.getItem('tuRanchitoCart')) || [];
+
+function saveCart() {
+    localStorage.setItem('tuRanchitoCart', JSON.stringify(cart));
+}
 
 // Product Modal Functions
 function openProductModal(item) {
@@ -276,12 +284,14 @@ function addToCart(product, quantity) {
     } else {
         cart.push({ ...product, quantity: quantity });
     }
+    saveCart();
     updateCartUI();
     toggleCart(); // Show cart after adding
 }
 
 function removeFromCart(productName) {
     cart = cart.filter(item => item.name !== productName);
+    saveCart();
     updateCartUI();
 }
 
@@ -343,6 +353,7 @@ function finalizePurchase() {
     if (confirmPurchase) {
         alert("¡Gracias por tu compra! Tu pedido ha sido enviado.");
         cart = [];
+        saveCart();
         updateCartUI();
         toggleCart();
     }
